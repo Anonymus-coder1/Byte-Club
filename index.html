@@ -654,6 +654,13 @@
         en: "A tiny unbalanced motor spins very fast inside the phone to shake it, alerting you without making any sound.",
         fr: "Un petit moteur déséquilibré tourne très vite dans le téléphone pour le faire vibrer, pour t'alerter sans faire de bruit."
       }
+    },
+    {
+      keywords: { en: ["kernel"], fr: ["kernel", "noyau"] },
+      answer: {
+        en: "The kernel is the core part of the operating system: it talks directly to the hardware (processor, screen, battery...) so every app can use it safely, like a translator standing between the software and the physical parts of the phone.",
+        fr: "Le kernel (noyau) est la partie centrale du système d'exploitation : il parle directement au matériel (processeur, écran, batterie...) pour que chaque appli puisse l'utiliser en sécurité, comme un traducteur entre les logiciels et les pièces physiques du téléphone."
+      }
     }
   ];
 
@@ -697,14 +704,34 @@
     return bestScore > 0 ? bestEntry.answer[lang] : null;
   }
 
+  // Common question words that don't help a Wikipedia title search ("what
+  // is", "comment fonctionne"...). Stripping them before searching makes
+  // the match much more reliable.
+  const stopwords = {
+    en: ["what", "is", "are", "a", "an", "the", "how", "does", "do", "in",
+         "on", "of", "i", "my", "your", "phone", "phones", "work", "works",
+         "explain", "tell", "me", "about", "s"],
+    fr: ["quest", "ce", "que", "qu", "est", "un", "une", "le", "la", "les",
+         "comment", "ca", "sa", "fonctionne", "fonctionnent", "marche",
+         "marchent", "pourquoi", "cest", "quoi", "mon", "ton", "telephone",
+         "telephones", "expliquer", "dis", "moi", "sur", "des", "de"]
+  };
+
+  function extractSearchTerm(question, lang) {
+    const words = normalize(question).split(/\s+/).filter(Boolean);
+    const filtered = words.filter(w => !stopwords[lang].includes(w));
+    return (filtered.length ? filtered : words).join(' ') || question;
+  }
+
   // Step 2: if nothing matched locally, search the web for a short, free
-  // explanation (Wikipedia's public API, no key needed). First we ask
-  // Wikipedia's "opensearch" for the closest matching article title, then
-  // we fetch that article's short summary.
+  // explanation (Wikipedia's public API, no key needed). First we strip
+  // question words to get the real topic, ask Wikipedia's "opensearch" for
+  // the closest matching article title, then fetch that article's summary.
   async function searchWeb(question, lang) {
     const wikiLang = lang === 'fr' ? 'fr' : 'en';
+    const term = extractSearchTerm(question, lang);
     try {
-      const searchUrl = `https://${wikiLang}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(question)}&limit=1&namespace=0&format=json&origin=*`;
+      const searchUrl = `https://${wikiLang}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(term)}&limit=1&namespace=0&format=json&origin=*`;
       const searchRes = await fetch(searchUrl);
       if (!searchRes.ok) return null;
       const searchData = await searchRes.json();
@@ -780,9 +807,14 @@
       return;
     }
 
-    // Step 2: nothing local matched, so look it up online.
+    // Step 2: nothing local matched, so look it up online. We force a
+    // short minimum wait so the "searching" message is actually visible,
+    // even when Wikipedia answers very fast (or fails instantly).
     const waitRow = addMessage(searching[lang], 'bot');
-    const result = await searchWeb(q, lang);
+    const [result] = await Promise.all([
+      searchWeb(q, lang),
+      new Promise(resolve => setTimeout(resolve, 600))
+    ]);
     waitRow.remove();
 
     if (result) {
