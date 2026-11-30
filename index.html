@@ -658,8 +658,13 @@
   ];
 
   const fallback = {
-    en: "I don't have an answer for that yet. Try asking about the battery, Wi-Fi, the processor, or the screen!",
-    fr: "Je n'ai pas encore de réponse pour ça. Essaie de demander la batterie, le Wi-Fi, le processeur, ou l'écran !"
+    en: "I don't have an answer for that yet, and I couldn't find a short explanation online either. Try asking about the battery, Wi-Fi, the processor, or the screen!",
+    fr: "Je n'ai pas encore de réponse pour ça, et je n'ai pas trouvé d'explication courte en ligne non plus. Essaie de demander la batterie, le Wi-Fi, le processeur, ou l'écran !"
+  };
+
+  const searching = {
+    en: "Let me look that up online...",
+    fr: "Laisse-moi chercher ça en ligne..."
   };
 
   function normalize(str) {
@@ -669,9 +674,9 @@
       .replace(/[^a-z0-9\s]/g, " ");
   }
 
-  // The actual matching algorithm: score each knowledge entry by how many
-  // of its keywords appear in the normalized question, keep the best score.
-  function findAnswer(question) {
+  // Step 1: look inside the local knowledge base. Score each entry by how
+  // many of its keywords appear in the normalized question, keep the best.
+  function findLocalAnswer(question) {
     const lang = currentLang();
     const text = normalize(question);
     let bestEntry = null;
@@ -689,7 +694,36 @@
       }
     });
 
-    return bestScore > 0 ? bestEntry.answer[lang] : fallback[lang];
+    return bestScore > 0 ? bestEntry.answer[lang] : null;
+  }
+
+  // Step 2: if nothing matched locally, search the web for a short, free
+  // explanation (Wikipedia's public API, no key needed). First we ask
+  // Wikipedia's "opensearch" for the closest matching article title, then
+  // we fetch that article's short summary.
+  async function searchWeb(question, lang) {
+    const wikiLang = lang === 'fr' ? 'fr' : 'en';
+    try {
+      const searchUrl = `https://${wikiLang}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(question)}&limit=1&namespace=0&format=json&origin=*`;
+      const searchRes = await fetch(searchUrl);
+      if (!searchRes.ok) return null;
+      const searchData = await searchRes.json();
+      const title = searchData && searchData[1] && searchData[1][0];
+      if (!title) return null;
+
+      const summaryUrl = `https://${wikiLang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+      const summaryRes = await fetch(summaryUrl);
+      if (!summaryRes.ok) return null;
+      const summaryData = await summaryRes.json();
+      if (!summaryData.extract) return null;
+
+      // Keep it short: just the first sentence or two.
+      const sentences = summaryData.extract.split(/(?<=[.!?])\s+/);
+      const short = sentences.slice(0, 2).join(' ');
+      return { text: short, title: summaryData.title };
+    } catch (e) {
+      return null; // offline, blocked, or no match: fall back gracefully
+    }
   }
 
   const chatLog = document.getElementById('chatLog');
@@ -729,14 +763,34 @@
     row.appendChild(bubble);
     chatLog.appendChild(row);
     chatLog.scrollTop = chatLog.scrollHeight;
+    return row;
   }
 
-  function askQuestion(q) {
+  async function askQuestion(q) {
     if (!q.trim()) return;
     addMessage(q, 'user');
-    const answer = findAnswer(q);
-    setTimeout(() => addMessage(answer, 'bot'), 150);
     chatInput.value = '';
+
+    const lang = currentLang();
+
+    // Step 1: try the local knowledge base first (instant, no network).
+    const local = findLocalAnswer(q);
+    if (local) {
+      setTimeout(() => addMessage(local, 'bot'), 150);
+      return;
+    }
+
+    // Step 2: nothing local matched, so look it up online.
+    const waitRow = addMessage(searching[lang], 'bot');
+    const result = await searchWeb(q, lang);
+    waitRow.remove();
+
+    if (result) {
+      const prefix = lang === 'fr' ? `🌐 D'après Wikipédia (${result.title}) : ` : `🌐 From Wikipedia (${result.title}): `;
+      addMessage(prefix + result.text, 'bot');
+    } else {
+      addMessage(fallback[lang], 'bot');
+    }
   }
 
   // Intro animation: Verity introduces herself once, when the chat
