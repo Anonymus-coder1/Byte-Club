@@ -583,6 +583,78 @@ const quizData = [
       fr: ["En demandant aux téléphones voisins", "En mesurant la distance à des satellites", "En lisant les mots de passe Wi-Fi"]
     },
     correct: 1
+  },
+  {
+    q: { en: "What does the kernel do?", fr: "À quoi sert le kernel (noyau) ?" },
+    options: {
+      en: ["It talks directly to the hardware", "It takes photos", "It charges the battery"],
+      fr: ["Il parle directement au matériel", "Il prend des photos", "Il recharge la batterie"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What is a transistor?", fr: "Qu'est-ce qu'un transistor ?" },
+    options: {
+      en: ["A tiny electronic switch", "A type of battery", "A camera lens"],
+      fr: ["Un minuscule interrupteur électronique", "Un type de batterie", "Un objectif d'appareil photo"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What does the GPU mainly do?", fr: "À quoi sert surtout le GPU ?" },
+    options: {
+      en: ["Draws images and games fast", "Stores your contacts", "Cools down the battery"],
+      fr: ["Il affiche les images et les jeux très vite", "Il stocke tes contacts", "Il refroidit la batterie"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What does encryption do?", fr: "À quoi sert le chiffrement ?" },
+    options: {
+      en: ["Scrambles data so only the right key can read it", "Makes the screen brighter", "Deletes old photos automatically"],
+      fr: ["Il brouille les données pour que seule la bonne clé les lise", "Il rend l'écran plus lumineux", "Il efface automatiquement les vieilles photos"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What does a VPN hide?", fr: "Qu'est-ce qu'un VPN cache ?" },
+    options: {
+      en: ["Where your internet traffic really came from", "Your phone's battery percentage", "The apps installed on your phone"],
+      fr: ["D'où vient vraiment ton trafic internet", "Le pourcentage de batterie de ton téléphone", "Les applis installées sur ton téléphone"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What is the role of a router?", fr: "Quel est le rôle d'un routeur ?" },
+    options: {
+      en: ["Directs internet traffic between devices", "Takes photos in low light", "Cools the processor"],
+      fr: ["Il dirige le trafic internet entre les appareils", "Il prend des photos en basse lumière", "Il refroidit le processeur"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What makes a higher refresh rate screen look different?", fr: "Qu'est-ce qui change avec un écran à taux de rafraîchissement plus élevé ?" },
+    options: {
+      en: ["It looks smoother", "It uses less storage", "It takes sharper photos"],
+      fr: ["Il paraît plus fluide", "Il utilise moins de stockage", "Il prend des photos plus nettes"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What's special about an SD card compared to a SIM card?", fr: "Qu'est-ce qui différencie une carte SD d'une carte SIM ?" },
+    options: {
+      en: ["It just adds extra storage space", "It identifies your phone number", "It connects to Bluetooth"],
+      fr: ["Elle sert juste à ajouter de l'espace de stockage", "Elle identifie ton numéro de téléphone", "Elle se connecte en Bluetooth"]
+    },
+    correct: 0
+  },
+  {
+    q: { en: "What does two-factor authentication add to a password?", fr: "Qu'est-ce que la double authentification ajoute à un mot de passe ?" },
+    options: {
+      en: ["A second separate proof it's really you", "A faster Wi-Fi connection", "More phone storage"],
+      fr: ["Une deuxième preuve séparée que c'est bien toi", "Une connexion Wi-Fi plus rapide", "Plus d'espace de stockage"]
+    },
+    correct: 0
   }
 ];
 
@@ -673,13 +745,29 @@ const content = {
       "Why do programmers prefer dark mode? Because light attracts bugs.",
       "There are 10 types of people: those who understand binary and those who don't.",
       "Why did the developer go broke? Because he used up all his cache.",
-      "A SQL query walks into a bar, walks up to two tables and asks: can I join you?"
+      "A SQL query walks into a bar, walks up to two tables and asks: can I join you?",
+      "Why was the phone cold? It left its Bluetooth on.",
+      "Why did the smartphone go to therapy? Too many unresolved notifications.",
+      "I told my phone a joke about Wi-Fi. It didn't get the connection.",
+      "Why don't phones ever get tired? They recharge every night.",
+      "My phone's battery and I have a lot in common: we both die around 2pm.",
+      "Why did the processor break up with the RAM? It needed some space.",
+      "What did the SD card say to the SIM card? You hold the number, I'll hold the memories.",
+      "Why was the router calm during the storm? It had a stable connection."
     ],
     fr: [
       "Pourquoi les développeurs préfèrent le mode sombre ? Parce que la lumière attire les bugs.",
       "Il y a 10 types de personnes : celles qui comprennent le binaire, et les autres.",
       "Pourquoi le développeur a-t-il fait faillite ? Il a épuisé tout son cache.",
-      "Une requête SQL entre dans un bar, s'approche de deux tables et demande : je peux vous JOIN-dre ?"
+      "Une requête SQL entre dans un bar, s'approche de deux tables et demande : je peux vous JOIN-dre ?",
+      "Pourquoi le téléphone avait froid ? Il avait laissé son Bluetooth allumé.",
+      "Pourquoi le smartphone est allé voir un psy ? Trop de notifications non résolues.",
+      "J'ai raconté une blague sur le Wi-Fi à mon téléphone. Il n'a pas capté la connexion.",
+      "Pourquoi les téléphones ne sont jamais fatigués ? Ils se rechargent toutes les nuits.",
+      "Ma batterie et moi on a un point commun : on meurt tous les deux vers 14h.",
+      "Pourquoi le processeur a quitté la RAM ? Il avait besoin d'espace.",
+      "Qu'est-ce que la carte SD a dit à la carte SIM ? Toi tu gardes le numéro, moi je garde les souvenirs.",
+      "Pourquoi le routeur restait calme pendant l'orage ? Il avait une connexion stable."
     ]
   }
 };
