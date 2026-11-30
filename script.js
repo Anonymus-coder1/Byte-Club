@@ -193,6 +193,139 @@ const knowledge = [
       en: "The kernel is the core part of the operating system: it talks directly to the hardware (processor, screen, battery...) so every app can use it safely, like a translator standing between the software and the physical parts of the phone.",
       fr: "Le kernel (noyau) est la partie centrale du système d'exploitation : il parle directement au matériel (processeur, écran, batterie...) pour que chaque appli puisse l'utiliser en sécurité, comme un traducteur entre les logiciels et les pièces physiques du téléphone."
     }
+  },
+  {
+    keywords: { en: ["transistor"], fr: ["transistor"] },
+    answer: {
+      en: "A transistor is a tiny electronic switch that turns a small signal on or off. Billions of them packed together make up the processor, like countless tiny light switches wired together to do a huge job.",
+      fr: "Un transistor est un minuscule interrupteur électronique qui allume ou coupe un petit signal. Des milliards d'entre eux assemblés forment le processeur, comme d'innombrables petits interrupteurs reliés pour accomplir une tâche énorme."
+    }
+  },
+  {
+    keywords: { en: ["motherboard", "circuit board"], fr: ["carte mere", "circuit imprime"] },
+    answer: {
+      en: "The motherboard is the big circuit board that every other part plugs into and communicates through, like a city's road network connecting every building together.",
+      fr: "La carte mère est le grand circuit imprimé auquel chaque autre pièce est reliée pour communiquer, comme un réseau routier qui relie tous les bâtiments d'une ville."
+    }
+  },
+  {
+    keywords: { en: ["gpu", "graphics", "graphics card"], fr: ["gpu", "carte graphique", "graphismes"] },
+    answer: {
+      en: "The GPU specializes in drawing images and games very fast by splitting the work into thousands of small tasks done at the same time, like a huge team of painters each covering one tiny part of a giant mural at once.",
+      fr: "Le GPU est spécialisé dans l'affichage des images et des jeux très vite, en divisant le travail en milliers de petites tâches faites en même temps, comme une immense équipe de peintres qui couvrent chacun un petit bout d'une fresque géante en même temps."
+    }
+  },
+  {
+    keywords: { en: ["antenna"], fr: ["antenne"] },
+    answer: {
+      en: "The antenna is a tiny metal part inside the phone that catches and sends radio waves, like an ear tuned to listen only for certain specific whistles.",
+      fr: "L'antenne est une petite pièce métallique à l'intérieur du téléphone qui capte et envoie des ondes radio, comme une oreille réglée pour n'écouter que certains sifflements précis."
+    }
+  },
+  {
+    keywords: { en: ["usb", "cable", "port", "charger cable"], fr: ["usb", "cable", "port", "cable de charge"] },
+    answer: {
+      en: "A USB cable and port let two devices exchange data and power by following an agreed set of rules both sides understand, like two people who agree to speak the exact same language before talking.",
+      fr: "Un câble et un port USB permettent à deux appareils d'échanger des données et du courant en suivant des règles que les deux comprennent, comme deux personnes qui se mettent d'accord pour parler exactement la même langue."
+    }
+  },
+  {
+    keywords: { en: ["sd card", "memory card", "micro sd"], fr: ["carte sd", "carte memoire", "micro sd"] },
+    answer: {
+      en: "An SD card is small removable storage you can take out and put in another device, unlike the SIM card it just adds extra space, like a small removable drawer of extra storage.",
+      fr: "Une carte SD est un petit stockage amovible que tu peux retirer et mettre dans un autre appareil ; contrairement à la carte SIM, elle sert juste à ajouter de l'espace, comme un petit tiroir de stockage amovible."
+    }
+  },
+  {
+    keywords: { en: ["dual sim", "esim", "two numbers"], fr: ["double sim", "esim", "deux numeros"] },
+    answer: {
+      en: "Some phones can hold two SIM identities at once, physical or electronic (eSIM), like carrying two ID cards in the same wallet.",
+      fr: "Certains téléphones peuvent contenir deux identités SIM en même temps, physique ou électronique (eSIM), comme avoir deux cartes d'identité dans le même portefeuille."
+    }
+  },
+  {
+    keywords: { en: ["pixel", "resolution", "sharp", "sharpness"], fr: ["pixel", "resolution", "nettete"] },
+    answer: {
+      en: "A screen is made of millions of tiny dots called pixels, each lighting up its own color. More pixels means a sharper picture, like a mosaic made of more, smaller tiles.",
+      fr: "Un écran est composé de millions de petits points appelés pixels, chacun allumant sa propre couleur. Plus il y en a, plus l'image est nette, comme une mosaïque faite de carreaux plus nombreux et plus petits."
+    }
+  },
+  {
+    keywords: { en: ["refresh rate", "hz", "smooth", "fps"], fr: ["taux de rafraichissement", "hz", "fluide"] },
+    answer: {
+      en: "The refresh rate is how many times per second the screen redraws its image. A higher number looks smoother, like a flipbook with more pages flipped every second.",
+      fr: "Le taux de rafraîchissement, c'est le nombre de fois par seconde que l'écran redessine son image. Plus c'est élevé, plus c'est fluide, comme un folioscope avec plus de pages tournées chaque seconde."
+    }
+  },
+  {
+    keywords: { en: ["voice assistant", "siri", "google assistant", "voice recognition"], fr: ["assistant vocal", "siri", "google assistant", "reconnaissance vocale"] },
+    answer: {
+      en: "A voice assistant records what you say, turns the sound into text, then searches for an answer or runs a command, step by step, like a very fast secretary taking notes and acting on them.",
+      fr: "Un assistant vocal enregistre ce que tu dis, transforme le son en texte, puis cherche une réponse ou exécute une commande, étape par étape, comme une secrétaire très rapide qui note et agit aussitôt."
+    }
+  },
+  {
+    keywords: { en: ["autocorrect", "autocomplete"], fr: ["correction automatique", "autocorrection"] },
+    answer: {
+      en: "The keyboard compares what you type to a dictionary of common words and guesses the closest match, like someone proofreading over your shoulder as you write.",
+      fr: "Le clavier compare ce que tu tapes à un dictionnaire de mots courants et devine le mot le plus proche, comme quelqu'un qui relit par-dessus ton épaule pendant que tu écris."
+    }
+  },
+  {
+    keywords: { en: ["factory reset", "reset phone", "wipe"], fr: ["reinitialisation", "reinitialiser", "effacer"] },
+    answer: {
+      en: "A factory reset erases all the data and apps and puts the phone back to how it was when it left the factory, like wiping a whiteboard completely clean.",
+      fr: "Une réinitialisation d'usine efface toutes les données et applis et remet le téléphone comme à sa sortie d'usine, comme effacer complètement un tableau blanc."
+    }
+  },
+  {
+    keywords: { en: ["two-factor", "2fa", "verification code"], fr: ["double authentification", "2fa", "code de verification"] },
+    answer: {
+      en: "Two-factor authentication asks for two separate proofs that it's really you, like a password plus a code, the same way a safe might need both a key and a fingerprint to open.",
+      fr: "La double authentification demande deux preuves séparées que c'est bien toi, comme un mot de passe plus un code, un peu comme un coffre-fort qui exigerait à la fois une clé et une empreinte."
+    }
+  },
+  {
+    keywords: { en: ["vpn"], fr: ["vpn"] },
+    answer: {
+      en: "A VPN wraps your internet traffic in an extra tunnel through another server, hiding where it really came from, like sending a letter through a trusted middleman instead of directly.",
+      fr: "Un VPN enveloppe ton trafic internet dans un tunnel supplémentaire via un autre serveur, pour cacher d'où il vient vraiment, comme envoyer une lettre par un intermédiaire de confiance plutôt que directement."
+    }
+  },
+  {
+    keywords: { en: ["encryption", "password", "encrypted"], fr: ["chiffrement", "mot de passe", "chiffre"] },
+    answer: {
+      en: "Encryption scrambles data using a secret key so only someone with the matching key can read it, like a lockbox that only opens with the exact right key.",
+      fr: "Le chiffrement brouille les données avec une clé secrète, pour que seule une personne possédant la bonne clé puisse les lire, comme un coffre qui ne s'ouvre qu'avec la clé exacte."
+    }
+  },
+  {
+    keywords: { en: ["malware", "virus", "hacked", "hacker"], fr: ["malware", "virus", "pirate", "piratage"] },
+    answer: {
+      en: "Malware is software that sneaks onto a device to spy, steal data or cause damage, like an uninvited guest hiding somewhere in the house.",
+      fr: "Un malware est un logiciel qui s'infiltre dans un appareil pour espionner, voler des données ou causer des dégâts, comme un invité non désiré caché quelque part dans la maison."
+    }
+  },
+  {
+    keywords: { en: ["ip address", "ip"], fr: ["adresse ip"] },
+    answer: {
+      en: "Every device online gets a unique number called an IP address, so others know exactly where to send information back, like a postal address for the internet.",
+      fr: "Chaque appareil en ligne reçoit un numéro unique appelé adresse IP, pour que les autres sachent où renvoyer les informations, comme une adresse postale pour internet."
+    }
+  },
+  {
+    keywords: { en: ["router", "modem"], fr: ["routeur", "modem"] },
+    answer: {
+      en: "A router directs internet traffic between the devices at home and the wider internet, like a traffic officer managing a busy intersection.",
+      fr: "Un routeur dirige le trafic internet entre les appareils de la maison et le reste d'internet, comme un agent de circulation à un carrefour très fréquenté."
+    }
+  },
+  {
+    keywords: { en: ["streaming", "buffering", "bandwidth"], fr: ["streaming", "mise en memoire tampon", "bande passante"] },
+    answer: {
+      en: "Streaming sends small pieces of a video continuously while you watch, instead of downloading the whole file first, like a hose delivering water as you need it instead of filling a bucket beforehand.",
+      fr: "Le streaming envoie de petits morceaux de vidéo en continu pendant que tu regardes, au lieu de télécharger tout le fichier d'abord, comme un tuyau qui livre de l'eau au fur et à mesure plutôt que de remplir un seau à l'avance."
+    }
   }
 ];
 
