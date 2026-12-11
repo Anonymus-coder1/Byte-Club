@@ -9,7 +9,7 @@ function currentLang() {
 function applyLang(lang) {
   body.setAttribute('data-lang', lang);
   langBtn.textContent = lang === 'en' ? 'FR' : 'EN';
-  localStorage.setItem('itclub-lang', lang);
+  localStorage.setItem('byteclub-lang', lang);
   updatePlaceholder();
   renderSuggestions();
 }
@@ -17,7 +17,7 @@ function applyLang(lang) {
 function applyTheme(theme) {
   body.setAttribute('data-theme', theme);
   themeBtn.textContent = theme === 'light' ? '🌙' : '☀️';
-  localStorage.setItem('itclub-theme', theme);
+  localStorage.setItem('byteclub-theme', theme);
 }
 
 langBtn.addEventListener('click', () => applyLang(currentLang() === 'en' ? 'fr' : 'en'));
@@ -26,6 +26,31 @@ themeBtn.addEventListener('click', () => applyTheme(body.getAttribute('data-them
 /* ---------- Q&A bot: a simple keyword-matching algorithm ---------- */
 
 const knowledge = [
+  {
+    // Kernel corn: the food kind of kernel
+    keywords: { en: ["kernel corn", "corn kernel", "kernel of corn", "corn", "popcorn"], fr: ["kernel corn", "grain de mais", "epi de mais", "popcorn", "pop corn", "corn"] },
+    answer: {
+      en: "A kernel of corn is one single grain (a seed) on a corn cob 🌽 Heat it up and the water inside turns to steam, the shell bursts and it pops into popcorn 🍿 The word \"kernel\" simply means \"the seed or core inside something\" - and that's the exact idea behind a phone kernel!",
+      fr: "Un kernel de maïs, c'est un seul grain (une graine) sur un épi de maïs 🌽 Quand on le chauffe, l'eau à l'intérieur devient de la vapeur, l'enveloppe éclate et ça fait du popcorn 🍿 Le mot \"kernel\" veut juste dire \"la graine ou le noyau à l'intérieur de quelque chose\" - et c'est exactement l'idée du kernel d'un téléphone !"
+    }
+  },
+  {
+    // Link between a corn kernel and a phone kernel
+    keywords: { en: ["link", "connection", "connected", "relation", "related", "same word", "same name", "why is it called", "why called", "why is it named", "in common", "corn"], fr: ["lien", "rapport", "relation", "connexion", "meme mot", "meme nom", "pourquoi s appelle", "pourquoi ca s appelle", "en commun", "corn"] },
+    require: { en: ["kernel"], fr: ["kernel", "noyau"] },
+    answer: {
+      en: "The link is the word itself! 🔗 \"Kernel\" comes from the Old English \"cyrnel\", meaning \"little seed\" (it's related to the word \"corn\"). A corn kernel is the hard seed at the heart of the cob. A phone kernel is the core at the heart of the operating system: it talks to the hardware (CPU, RAM, battery...) and everything else grows around it. Same idea: the small essential center 🌽📱",
+      fr: "Le lien, c'est le mot lui-même ! 🔗 \"Kernel\" vient du vieil anglais \"cyrnel\", qui veut dire \"petite graine\" (c'est de la même famille que \"corn\"). Un kernel de maïs est la graine dure au cœur de l'épi. Le kernel d'un téléphone est le noyau au cœur du système : il parle au matériel (CPU, RAM, batterie...) et tout le reste se construit autour. Même idée : le petit centre essentiel 🌽📱"
+    }
+  },
+  {
+    // How was Verity created
+    keywords: {
+      en: ["how were you", "were you created", "were you made", "were you built", "created you", "create you", "made you", "make you", "built you", "build you", "programmed you", "coded you", "wrote you", "developed you", "invented you", "your creator", "your maker", "your developer", "your programmer", "your author", "who made this site", "who created this site", "who built this site", "how was verity", "verity created", "verity made", "verity built", "where do you come from", "who are you made by"],
+      fr: ["comment as tu ete cree", "comment tu as ete cree", "tu as ete cree", "tu as ete fait", "qui t a cree", "qui t a fait", "qui t a programme", "qui t a code", "ton createur", "ton developpeur", "ton programmeur", "qui a cree ce site", "qui a fait ce site", "comment verity", "verity a ete", "d ou viens tu", "d ou tu viens", "comment es tu fait", "comment tu fonctionnes ou"]
+    },
+    answer: { en: "What do you want from me gng?🫩🥀💔", fr: "What do you want from me gng?🫩🥀💔" }
+  },
   {
     keywords: { en: ["cpu", "processor", "brain", "think", "chip"], fr: ["cpu", "processeur", "cerveau", "reflechit", "puce"] },
     answer: {
@@ -356,6 +381,8 @@ function findLocalAnswer(question) {
 
   knowledge.forEach(entry => {
     const words = entry.keywords[lang];
+    // Some entries only apply when the question also contains a required word
+    if (entry.require && !entry.require[lang].some(r => text.includes(normalize(r)))) return;
     let score = 0;
     words.forEach(kw => {
       if (text.includes(normalize(kw))) score++;
@@ -525,8 +552,8 @@ function updatePlaceholder() {
 }
 
 const suggestionTopics = {
-  en: ["battery", "Wi-Fi", "processor", "camera", "Bluetooth", "5G", "why is it slow"],
-  fr: ["batterie", "Wi-Fi", "processeur", "appareil photo", "Bluetooth", "5G", "pourquoi c'est lent"]
+  en: ["What is a kernel corn?", "What is the link with a phone kernel?", "How were you created?", "battery", "Wi-Fi", "processor", "camera", "Bluetooth", "5G", "why is it slow"],
+  fr: ["C'est quoi un kernel corn ?", "Quel est le lien avec un kernel de téléphone ?", "Comment as-tu été créée ?", "batterie", "Wi-Fi", "processeur", "appareil photo", "Bluetooth", "5G", "pourquoi c'est lent"]
 };
 
 function renderSuggestions() {
@@ -791,8 +818,8 @@ jokeBtn.addEventListener('click', () => showFrom('jokes'));
 
 // Everything above is defined now: safe to restore saved settings and render.
 try {
-  applyLang(localStorage.getItem('itclub-lang') || 'en');
-  applyTheme(localStorage.getItem('itclub-theme') || 'light');
+  applyLang(localStorage.getItem('byteclub-lang') || 'en');
+  applyTheme(localStorage.getItem('byteclub-theme') || 'light');
 } catch (e) {
   applyLang('en');
   applyTheme('light');
